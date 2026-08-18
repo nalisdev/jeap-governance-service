@@ -40,6 +40,11 @@ class MessageContractConnectorIntegrationTest {
     }
 
     @Test
+    void defaultsTimeoutToThirtySeconds() {
+        assertThat(new MessageContractProperties().getTimeout()).isEqualTo(Duration.ofSeconds(30));
+    }
+
+    @Test
     void retrievesStatusWithBasicAuthentication() {
         server.stubFor(get(urlEqualTo("/api/contracts/version-status?env=PROD"))
                 .withBasicAuth("reader", "secret")
